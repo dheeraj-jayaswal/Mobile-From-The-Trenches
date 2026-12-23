@@ -265,6 +265,37 @@ Test devices/apps you own; root/jailbreak only test devices; use canaries, not r
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> Self-contained, deliberately vulnerable, **your own throwaway app + test device only**. Full runnable sample (Kotlin + Swift, both platforms): **[`labs/insecure-storage/`](labs/insecure-storage/)**. Dummy token `CANARY-7F3A` — no real data.
+
+**❌ Vulnerable (Android)** — session token written to `SharedPreferences` in cleartext:
+
+```kotlin
+val prefs = context.getSharedPreferences("auth", Context.MODE_PRIVATE)
+prefs.edit().putString("session_token", "CANARY-7F3A").apply()   // BUG: cleartext at rest
+```
+
+**🎯 Prove it** — recover it from the sandbox as someone with the device (rooted/emulator, or debuggable `run-as`):
+
+```bash
+adb shell "run-as com.example.lab cat /data/data/com.example.lab/shared_prefs/auth.xml"
+# => <string name="session_token">CANARY-7F3A</string>   # EVIDENCE: VERIFIED (planted + recovered at rest)
+adb shell "run-as com.example.lab grep -r CANARY /data/data/com.example.lab/"   # sweep prefs/DBs/files
+```
+
+**✅ Fixed** — AES-GCM key in the Android Keystore; only ciphertext persists (`EncryptedSharedPreferences` is deprecated since Apr 2025, so use Keystore directly):
+
+```kotlin
+val c = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, keystoreKey()) }
+val ct = c.doFinal("CANARY-7F3A".toByteArray())   // store Base64(c.iv) + Base64(ct); key never leaves Keystore
+// re-run the grep above → no CANARY. Finding closed.
+```
+
+*(iOS equivalent — `NSUserDefaults` plist leak → Keychain with `kSecAttrAccessibleWhenUnlockedThisDeviceOnly` — is in the lab folder.)*
+
+---
+
 ## ✅ Tester's Checklist
 
 ```
