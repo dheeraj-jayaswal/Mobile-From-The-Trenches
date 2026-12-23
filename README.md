@@ -75,8 +75,8 @@ Each page is a self-contained field note: fundamentals → enumerate → prove s
 
 | Topic | Page |
 |---|---|
-| Cryptography misuse | *(planned)* |
-| WebViews & hybrid apps (React Native / Flutter / Cordova / Capacitor, JS bridges) | *(planned)* |
+| Cryptography misuse | [Cryptography-Misuse.md](Cryptography-Misuse.md) |
+| WebViews & hybrid apps (React Native / Flutter / Cordova / Capacitor, JS bridges) | [WebViews-and-Hybrid-Apps.md](WebViews-and-Hybrid-Apps.md) |
 
 ### Supply Chain, Privacy & Chains
 
