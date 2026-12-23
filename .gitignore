@@ -1,0 +1,28 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Local lab / engagement artifacts — never commit these
+*.apk
+*.ipa
+*.aab
+*.dex
+*.frida-session
+*.keystore
+*.p12
+*.mobileprovision
+objection.sqlite
+/loot/
+/engagement/
+/clients/
+*.pcap
+*.pcapng
+
+# Build / tooling
+node_modules/
+__pycache__/
+*.log
