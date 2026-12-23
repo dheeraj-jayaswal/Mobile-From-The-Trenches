@@ -239,6 +239,46 @@ Your own test devices/apps; never intercept real users' traffic.
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own throwaway app + test device only.** Two things to feel here: a transport flaw (trust-all), and the routine tester step of bypassing pinning to see the API.
+
+**❌ Vulnerable (Android)** — a trust-all `TrustManager` disabling validation (classic "make it work" bug):
+
+```kotlin
+val trustAll = arrayOf<TrustManager>(object : X509TrustManager {
+    override fun checkClientTrusted(c: Array<X509Certificate>, a: String) {}
+    override fun checkServerTrusted(c: Array<X509Certificate>, a: String) {}   // BUG: accepts ANY cert
+    override fun getAcceptedIssuers() = arrayOf<X509Certificate>()
+})
+val ctx = SSLContext.getInstance("TLS").apply { init(null, trustAll, SecureRandom()) }
+// any proxy CA is now accepted → full MITM, no pinning needed
+```
+
+**🎯 Prove it** — route the device through Burp/mitmproxy (system CA on your test device) and read the plaintext API traffic; look for tokens, secrets-in-URL, cleartext endpoints. If the app *pins* instead, bypass it on your test device to proceed:
+
+```bash
+objection -g com.example.lab explore
+# then: android sslpinning disable      (iOS: ios sslpinning disable)
+# traffic now flows through the proxy → assess the API (BOLA/BFLA, see the API repo)
+```
+
+**✅ Fixed** — real validation + SPKI (public-key) pinning with a backup pin (OkHttp):
+
+```kotlin
+val pinner = CertificatePinner.Builder()
+    .add("api.example.com", "sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=")  // primary pin
+    .add("api.example.com", "sha256/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=")  // backup pin (rotation)
+    .build()
+val client = OkHttpClient.Builder().certificatePinner(pinner).build()
+// default TrustManager (no trust-all) + pinning. Note: a rooted device can still strip pinning —
+// so keep server-side authz strong; pinning is defense-in-depth, not the boundary.
+```
+
+> The *finding* is never "I bypassed pinning." It's either **no pinning → MITM reads everything** (VERIFIED), or **pinning was the sole defense and fell to a stock one-liner** (STRONG SIGNAL). State which.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```
