@@ -253,6 +253,41 @@ Your own apps/test devices; fresh test profiles + canary data; never capture rea
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own app + test profile.** The strong finding is the *captured request* — observed behaviour, not inference.
+
+**❌ Vulnerable (Android)** — over-permissioning + silent third-party egress:
+
+```xml
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>   <!-- no feature needs it -->
+<uses-permission android:name="android.permission.READ_CONTACTS"/>          <!-- SDK wants it, app doesn't -->
+```
+```kotlin
+analyticsSdk.send(mapOf("adId" to adId, "lat" to lat, "lng" to lng))   // BUG: PII to a 3rd party, undisclosed
+```
+
+**🎯 Prove it** — capture the egress in a proxy (after pinning bypass) with a fresh test profile:
+
+```bash
+# Burp/mitmproxy on your test device → exercise the app → inspect requests:
+# POST https://sdk.vendor.test/collect  {"adId":"...","lat":53.34,"lng":-6.26}
+# name the FIELDS + the DESTINATION. EVIDENCE: VERIFIED collection+egress. Compare vs the privacy policy/labels = the gap.
+```
+
+**✅ Fixed** — minimise permissions + collection, gate on consent, keep labels truthful:
+
+```xml
+<!-- drop unused dangerous permissions; prefer ACCESS_COARSE_LOCATION only where a feature needs it -->
+```
+```kotlin
+if (consent.granted) analyticsSdk.send(minimal())   // consent BEFORE processing; no precise location/PII by default
+```
+
+> CVSS under-captures privacy harm — report the vector *and* a jurisdiction-specific regulatory/business impact (confirm the regime; advise counsel).
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

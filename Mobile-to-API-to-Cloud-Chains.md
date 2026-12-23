@@ -233,6 +233,43 @@ Your own apps/accounts/cloud; two own accounts for cross-user proof; stop at dem
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Two accounts you own.** The device is hop 1; the finding lives in the API. Prove cross-user access with your own second account — never real users' data.
+
+**❌ Vulnerable (backend the app drives)** — object returned by ID with no ownership check (BOLA):
+
+```python
+@app.get("/api/orders/<oid>")
+def order(oid):
+    return db.orders[oid]          # BUG: no check that the caller OWNS order oid
+```
+
+**🎯 Prove it** — bypass pinning to see the API, then swap your own account A's token onto account B's object ID:
+
+```bash
+objection -g com.example.lab explore   # android sslpinning disable → read the API in Burp
+# account A's token, account B's order id:
+curl -H "Authorization: Bearer <A_TOKEN>" https://api.example.com/api/orders/<B_ORDER_ID>
+# => B's order returned to A. EVIDENCE: VERIFIED BOLA through the app (two OWN accounts, redact).
+# extend: embedded cloud key (secrets lab) or SSRF→metadata (see Cloud repo) → cloud hop.
+```
+
+**✅ Fixed** — enforce object-level authorization server-side (the single edge that collapses the chain):
+
+```python
+@app.get("/api/orders/<oid>")
+def order(oid):
+    o = db.orders.get(oid)
+    if not o or o.owner_id != current_user.id: abort(404)   # ownership check
+    return o
+# + short-lived device-bound tokens, least-priv instance role, IMDSv2 — break any one edge, break the chain.
+```
+
+> Grade the chain by its weakest *executed* link; reaching one cross-user object (your 2nd account) proves the path — don't exfiltrate the dataset.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

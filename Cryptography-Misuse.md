@@ -249,6 +249,39 @@ Your own apps/test devices; canaries not real data; decrypt only what you plante
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own app.** The crux is *key provenance + mode*, not the algorithm name. Prove it by decrypting a canary.
+
+**❌ Vulnerable (Android)** — AES-ECB with a hardcoded key (so the "encryption" is reversible obfuscation):
+
+```kotlin
+val key = SecretKeySpec("1234567890123456".toByteArray(), "AES")   // BUG: hardcoded key
+val c = Cipher.getInstance("AES/ECB/PKCS5Padding")                 // BUG: ECB leaks structure
+c.init(Cipher.ENCRYPT_MODE, key); val ct = c.doFinal("CANARY-7F3A".toByteArray())
+```
+
+**🎯 Prove it** — recover the key from the binary (→ reversing lab) and decrypt the canary offline:
+
+```bash
+# key is in the APK; same key everywhere → class-break. Decrypt the stored blob:
+python3 -c "from Crypto.Cipher import AES; import base64; \
+k=b'1234567890123456'; print(AES.new(k,AES.MODE_ECB).decrypt(base64.b64decode(open('blob.b64').read())))"
+# => CANARY-7F3A...  EVIDENCE: VERIFIED the scheme protects nothing against a binary/device holder.
+```
+
+**✅ Fixed** — AES-GCM (AEAD), random IV, key generated in and never leaving the Android Keystore:
+
+```kotlin
+val key = keystoreAesGcmKey("lab")                 // hardware-backed where available; never in code
+val c = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, key) }
+// store Base64(c.iv) + Base64(ct); never reuse an IV/nonce. Offline decryption now fails.
+```
+
+> Judge by what the crypto protected × key recoverability. "MD5 for a cache key" = Informational; "hardcoded key guarding tokens" = High.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```
