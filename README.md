@@ -82,9 +82,9 @@ Each page is a self-contained field note: fundamentals → enumerate → prove s
 
 | Topic | Page |
 |---|---|
-| Secrets & mobile supply chain (hardcoded keys, SDKs, third-party libs) | *(planned)* |
-| Privacy, permissions & data collection | *(planned)* |
-| Mobile → API → cloud chains (BOLA/BFLA through the app) | *(planned)* |
+| Secrets & mobile supply chain (hardcoded keys, SDKs, third-party libs) | [Secrets-and-Mobile-Supply-Chain.md](Secrets-and-Mobile-Supply-Chain.md) |
+| Privacy, permissions & data collection | [Privacy-Permissions-and-Data-Collection.md](Privacy-Permissions-and-Data-Collection.md) |
+| Mobile → API → cloud chains (BOLA/BFLA through the app) | [Mobile-to-API-to-Cloud-Chains.md](Mobile-to-API-to-Cloud-Chains.md) |
 
 ---
 
