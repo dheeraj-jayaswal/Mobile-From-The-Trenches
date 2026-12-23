@@ -46,8 +46,8 @@ This is deliberately **not** a copy-paste payload dump. Mobile findings live or 
 |---|---|---|
 | 1 | Insecure data storage (Keychain / Keystore / prefs / SQLite / backups) | [Insecure-Data-Storage.md](Insecure-Data-Storage.md) |
 | 2 | Insecure communication & TLS / certificate-pinning bypass | [Insecure-Communication-and-Pinning-Bypass.md](Insecure-Communication-and-Pinning-Bypass.md) |
-| 3 | Platform interaction & IPC (intents, exported components, deep/universal links, URL schemes, pasteboard) | *(planned)* |
-| 4 | Authentication, authorization & biometrics (local auth bypass, session, OAuth-on-mobile) | *(planned)* |
+| 3 | Platform interaction & IPC (intents, exported components, deep/universal links, URL schemes, pasteboard) | [Platform-Interaction-and-IPC.md](Platform-Interaction-and-IPC.md) |
+| 4 | Authentication, authorization & biometrics (local auth bypass, session, OAuth-on-mobile) | [Authentication-Authorization-and-Biometrics.md](Authentication-Authorization-and-Biometrics.md) |
 | 5 | Reverse engineering & binary protections (static analysis, anti-tamper, obfuscation) | *(planned)* |
 | 6 | Runtime instrumentation & root/jailbreak-detection bypass (Frida / Objection) | *(planned)* |
 | 7 | Cryptography misuse | *(planned)* |
