@@ -254,6 +254,40 @@ Your own apps/test devices; root/jailbreak test devices only; test accounts/cana
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own app + rooted/jailbroken test device.** Bypassing detection is a *prerequisite skill*; the finding is what it was guarding.
+
+**❌ Vulnerable (Android)** — a decisional root check that gates a sensitive flow:
+
+```kotlin
+if (RootUtil.isRooted()) { finish(); return }   // BUG: a boolean a hook flips; sole guard on the flow
+openSensitiveFeature()
+```
+
+**🎯 Prove it** — hook the check to return false on your test device:
+
+```bash
+frida -U -f com.example.lab -l hook.js      # hook.js: Java.use('..RootUtil').isRooted.implementation = () => false
+# the sensitive feature opens on a rooted device. EVIDENCE: STRONG SIGNAL if this was the only control.
+```
+```javascript
+// hook.js
+Java.perform(() => { Java.use('com.example.lab.RootUtil').isRooted.implementation = function(){ return false; }; });
+```
+
+**✅ Fixed** — don't rely on on-device checks; verify server-side and bind secrets:
+
+```kotlin
+// RASP (root/JB/Frida detection) is defense-in-depth for fraud/anti-cheat — assume it's defeated.
+// The real control: Play Integrity / App Attest verified SERVER-SIDE + server-side authz, so a
+// bypassed client still can't exceed the user's real permissions.
+```
+
+> "Bypassed root detection" is not the headline. The headline is the client-side decision it was protecting — proven by forcing it and watching the app obey.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

@@ -242,6 +242,40 @@ Your own test accounts/devices/apps; never touch another user's data; root/jailb
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own app + test device.** The whole finding is *decisional vs cryptographically-bound* biometrics.
+
+**❌ Vulnerable (Android)** — the app proceeds on a biometric *success boolean*:
+
+```kotlin
+prompt.authenticate(promptInfo)   // onAuthenticationSucceeded { showSecret(storedToken) }
+// BUG: "did biometric pass?" is a boolean a hook can force to true; the token isn't bound to it
+```
+
+**🎯 Prove it** — force the callback / bypass the gate on a test device:
+
+```bash
+objection -g com.example.lab explore      # then:  android ... biometrics bypass
+# or a Frida hook on onAuthenticationSucceeded → the protected screen opens with NO real biometric.
+# EVIDENCE: VERIFIED the gate is decisional. (Server-trusted "isPremium"/"isAdmin" flags bypass the same way.)
+```
+
+**✅ Fixed** — bind a Keystore key to the biometric so the secret is unusable without it:
+
+```kotlin
+val spec = KeyGenParameterSpec.Builder(alias, ENCRYPT or DECRYPT)
+    .setBlockModes(GCM).setEncryptionPaddings(NONE)
+    .setUserAuthenticationRequired(true)                 // key use REQUIRES a fresh biometric
+    .build()
+prompt.authenticate(promptInfo, BiometricPrompt.CryptoObject(cipher))  // forcing a boolean yields nothing
+// and: authorize every sensitive action SERVER-SIDE — the device never decides access.
+```
+
+> iOS equivalent: `LAContext.evaluatePolicy` (decisional, falls to a hook) vs a Keychain item with `SecAccessControl(.biometryCurrentSet)` (the key itself requires the biometric).
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

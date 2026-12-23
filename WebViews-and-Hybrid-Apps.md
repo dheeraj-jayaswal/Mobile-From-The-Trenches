@@ -258,6 +258,39 @@ Your own apps/test devices; benign canaries; your own controlled pages — don't
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own app + controlled test page.** Show web content driving a native bridge — the web↔native pivot.
+
+**❌ Vulnerable (Android)** — a JS bridge exposing a native file read, in a WebView that loads untrusted content:
+
+```kotlin
+webView.settings.javaScriptEnabled = true
+webView.addJavascriptInterface(object { @JavascriptInterface
+    fun readFile(p: String) = File(p).readText() }, "nativeBridge")   // BUG: native capability to the web layer
+webView.loadUrl(intent.getStringExtra("url"))                         // BUG: loads caller-supplied content
+```
+
+**🎯 Prove it** — point it at your controlled page that calls the bridge for a canary file:
+
+```bash
+adb shell am start -n com.example.lab/.WebActivity --es url "https://you.example/poc.html"
+# poc.html:  <script>document.body.innerText = nativeBridge.readFile('/data/data/com.example.lab/files/canary.txt')</script>
+# => the page reads a sandbox file via the native bridge. EVIDENCE: VERIFIED web→native.
+```
+
+**✅ Fixed** — load only trusted content, remove/narrow the bridge, validate args, lock settings:
+
+```kotlin
+webView.settings.allowFileAccess = false
+// no addJavascriptInterface with untrusted content; if a bridge is needed, expose the FEWEST,
+// narrowest methods and validate every arg; enforce a strict URL allow-list before loadUrl().
+```
+
+> Hybrid (RN/Flutter/Cordova/Capacitor): the JS/Dart bundle is often readable and exposes the same bridge — enumerate every plugin/module.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

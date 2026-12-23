@@ -250,6 +250,42 @@ Your own apps/test devices; revocable test keys; benign read-only validation; ne
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own app + revocable test key.** Prove a key by a *benign read-only* identity call — never a destructive/billable one.
+
+**❌ Vulnerable** — a cloud key shipped in the app + an outdated dependency:
+
+```properties
+# BuildConfig / resources — BUG: backend-scoped key in a public client
+CLOUD_KEY=FAKE-AKIA-LAB-EXAMPLE
+```
+```gradle
+dependencies { implementation("com.example:parser:1.2.3") }   // BUG: version with a known CVE (verify!)
+```
+
+**🎯 Prove it** — scan the built artifact, then confirm key SCOPE harmlessly; map deps to advisories:
+
+```bash
+jadx -d out app-release.apk && gitleaks detect --source out/ --no-git   # => CLOUD_KEY hit
+# confirm it's live + its scope with a read-only identity call (never a billable/destructive action):
+aws sts get-caller-identity          # FACT: VERIFIED key is live + its scope
+# dependencies: build an SBOM and check each version against OSV/NVD (FACT: verify every CVE)
+```
+
+**✅ Fixed** — secret off the client; pin + patch + scan dependencies:
+
+```kotlin
+val token = api.getScopedShortLivedToken()   // per-session, from your backend; rotate the leaked key NOW
+```
+```gradle
+implementation("com.example:parser:1.4.1")   // patched; CI secret-scan + dependency-CVE gate on every build
+```
+
+> Score by the key's actual scope (read-only analytics key = Low; admin cloud key = Critical). Keep the reasoned CVSS separate from any CVE's own score.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

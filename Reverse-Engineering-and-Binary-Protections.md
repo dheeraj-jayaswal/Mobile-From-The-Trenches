@@ -245,6 +245,39 @@ Your own apps/test devices; benign, local tampering only; never distribute a mod
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own app.** Decompile a build you made and recover what shouldn't be in it. Score the *consequence*, not the act of reversing.
+
+**❌ Vulnerable (Android)** — a backend key baked into the app:
+
+```kotlin
+object Config { const val API_KEY = "FAKE-AKIA-LAB-EXAMPLE" }   // BUG: public client == public key
+```
+
+**🎯 Prove it** — decompile the APK you built and grep it out (no obfuscation needed):
+
+```bash
+jadx -d out app-release.apk
+grep -rniE "AKIA|api[_-]?key|secret|bearer" out/   # => FAKE-AKIA-LAB-EXAMPLE
+strings lib/arm64-v8a/*.so | grep -i canary        # native libs leak too
+# EVIDENCE: VERIFIED the secret is recoverable. Severity = the key's SCOPE, not "it decompiles".
+```
+
+**✅ Fixed** — the secret never ships; obfuscation/attestation are only defense-in-depth:
+
+```kotlin
+// fetch a short-lived, scoped token from YOUR backend at runtime; nothing sensitive in the binary
+val token = api.exchangeDeviceAttestation(playIntegrityToken())   // server verifies + issues
+```
+```gradle
+buildTypes { release { isMinifyEnabled = true } }   // R8 raises cost; it does NOT protect a shipped secret
+```
+
+> "Unobfuscated" alone is Informational. "A live backend key recoverable by trivial decompilation" is High — rate the recovered consequence.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

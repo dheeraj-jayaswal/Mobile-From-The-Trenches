@@ -261,6 +261,44 @@ Your own apps/test devices; benign canaries; your own proof app — don't invoke
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own throwaway app + test device only.** Drive an exported component from `adb`, no attacker app needed.
+
+**❌ Vulnerable (Android)** — an exported activity that loads a caller-supplied URL into a WebView:
+
+```xml
+<activity android:name=".WebActivity" android:exported="true">
+  <intent-filter><action android:name="android.intent.action.VIEW"/>
+    <category android:name="android.intent.category.BROWSABLE"/>
+    <data android:scheme="labapp"/></intent-filter></activity>
+```
+```kotlin
+webView.loadUrl(intent.getStringExtra("url"))   // BUG: any app / any link controls the URL
+```
+
+**🎯 Prove it** — invoke it locally with a canary URL (a co-installed app or a tapped `labapp://` link does the same):
+
+```bash
+adb shell am start -n com.example.lab/.WebActivity --es url "https://canary.example/pwn"
+# the WebView loads attacker-controlled content inside the app. EVIDENCE: VERIFIED.
+# content provider variant: adb shell content query --uri content://com.example.lab.provider/secrets
+```
+
+**✅ Fixed** — don't export; if you must, require a signature permission + validate/allow-list the input:
+
+```xml
+<activity android:name=".WebActivity" android:exported="false"/>   <!-- default-closed -->
+```
+```kotlin
+val url = intent.getStringExtra("url") ?: return
+if (Uri.parse(url).host !in ALLOWED_HOSTS) return   // never load arbitrary caller input
+```
+
+> Exposed + sensitive + unchecked = finding. Deep links that *change state* must require a session + confirmation.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```
