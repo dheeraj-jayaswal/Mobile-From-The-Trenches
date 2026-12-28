@@ -32,8 +32,12 @@ your own lab + the remediation. There are no working exploits against third-part
 | [`crypto-misuse/`](crypto-misuse/) | [Cryptography-Misuse.md](../Cryptography-Misuse.md) | Hardcoded key + ECB pattern leakage → hardware-bound key + random-nonce AEAD |
 | [`webviews-hybrid/`](webviews-hybrid/) | [WebViews-and-Hybrid-Apps.md](../WebViews-and-Hybrid-Apps.md) | JS bridge + no allow-list reads the sandbox → drop file bridge + first-party allow-list |
 | [`secrets-supply-chain/`](secrets-supply-chain/) | [Secrets-and-Mobile-Supply-Chain.md](../Secrets-and-Mobile-Supply-Chain.md) | Hardcoded cloud key + flagged SDK → runtime token broker + patched, SBOM-tracked deps |
+| [`privacy-permissions/`](privacy-permissions/) | [Privacy-Permissions-and-Data-Collection.md](../Privacy-Permissions-and-Data-Collection.md) | Over-permission + undisclosed PII egress before consent → minimize + consent-gate |
+| [`mobile-api-cloud-chains/`](mobile-api-cloud-chains/) | [Mobile-to-API-to-Cloud-Chains.md](../Mobile-to-API-to-Cloud-Chains.md) | Pinning-strip + BOLA + unscoped token chain to another user's cloud → break it server-side |
 
-*(More labs land as the hands-on rollout continues — one lab per attack surface.)*
+**✅ Every attack-surface page now has a runnable lab (11/11).** The offline labs are deterministic
+pure-Python stand-ins (no device/emulator/deps) that model each vuln→fix mechanic; every README also
+gives the real on-device proof steps (`adb`, Burp/mitmproxy, Frida, `apktool`/`jadx`, `aapt`).
 
 > The `pinning-bypass`, `platform-ipc`, `auth-biometrics` and `reversing-binary-protections` labs are
 > **offline pure-Python stand-ins** (deterministic evaluators/simulators, no device/emulator/deps) that
