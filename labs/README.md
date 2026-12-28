@@ -57,6 +57,40 @@ gives the real on-device proof steps (`adb`, Burp/mitmproxy, Frida, `apktool`/`j
 > model the vuln→fix mechanic so the theory runs anywhere; each README also gives the real on-device
 > proof steps (`adb`, Burp/mitmproxy, Frida, `apktool`/`jadx`).
 
+## Run every lab at once
+
+```bash
+bash labs/run_all.sh      # runs all offline vulnerable_* + fixed_* (34 scripts), PASS/FAIL, non-zero exit on any error
+```
+
+A GitHub Actions workflow ([`.github/workflows/labs.yml`](../.github/workflows/labs.yml)) runs the same
+harness on every push/PR touching `labs/`, so the samples never bit-rot. Pure Python 3 stdlib — no deps,
+no device, no network. A lab dir with a `.skip_run_all` marker is skipped. `insecure-storage/` ships both
+an offline Python stand-in (run here) **and** native Kotlin/Swift samples (run on-device per its README).
+
+## Optional: real-tool tier
+
+Two flagship labs include an optional `*_optional.py` that runs the step against a **real tool** instead
+of the offline stand-in. Both **skip cleanly (exit 0)** when the tool/device/credentials are absent, and
+are **excluded from `run_all.sh`/CI** (their filename isn't `vulnerable_*`/`fixed_*`):
+
+- [`reversing-binary-protections/mobsf_optional.py`](reversing-binary-protections/mobsf_optional.py) —
+  upload an APK **you own** to **your own** OWASP MobSF server and pull its secret scan.
+  ```bash
+  pip install requests
+  export MOBSF_URL=http://localhost:8000 MOBSF_API_KEY=... LAB_APK=/path/to/your.apk
+  python3 labs/reversing-binary-protections/mobsf_optional.py
+  ```
+- [`root-jailbreak-bypass/frida_optional.py`](root-jailbreak-bypass/frida_optional.py) — attach Frida to
+  **your own** throwaway app and force the client root check to "clean" (the server-attested build still refuses).
+  ```bash
+  pip install frida-tools
+  export LAB_PACKAGE=com.example.lab   # your throwaway app
+  python3 labs/root-jailbreak-bypass/frida_optional.py
+  ```
+
+These touch only apps/servers you own, ship no exploit for third-party software, and never run in CI.
+
 ## Conventions
 
 - `Vulnerable*` = the bad version (what you're testing for). `Secure*` = the fixed version.
