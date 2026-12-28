@@ -35,9 +35,17 @@ your own lab + the remediation. There are no working exploits against third-part
 | [`privacy-permissions/`](privacy-permissions/) | [Privacy-Permissions-and-Data-Collection.md](../Privacy-Permissions-and-Data-Collection.md) | Over-permission + undisclosed PII egress before consent → minimize + consent-gate |
 | [`mobile-api-cloud-chains/`](mobile-api-cloud-chains/) | [Mobile-to-API-to-Cloud-Chains.md](../Mobile-to-API-to-Cloud-Chains.md) | Pinning-strip + BOLA + unscoped token chain to another user's cloud → break it server-side |
 
-**✅ Every attack-surface page now has a runnable lab (11/11).** The offline labs are deterministic
+**✅ Every core attack-surface page has a runnable lab (11/11).** The offline labs are deterministic
 pure-Python stand-ins (no device/emulator/deps) that model each vuln→fix mechanic; every README also
 gives the real on-device proof steps (`adb`, Burp/mitmproxy, Frida, `apktool`/`jadx`, `aapt`).
+
+### Beyond the Core (depth topics)
+
+| Lab | Page it backs | What you'll do |
+|---|---|---|
+| [`deep-link-hijacking/`](deep-link-hijacking/) | [Deep-Links-and-URL-Scheme-Hijacking.md](../Deep-Links-and-URL-Scheme-Hijacking.md) | Unverified scheme steals an OAuth code + `url=` → WebView redirect → verified App/Universal Links + allow-list |
+| [`ui-data-leakage/`](ui-data-leakage/) | [UI-and-Local-Data-Leakage.md](../UI-and-Local-Data-Leakage.md) | Clipboard/snapshot/screenshot/keyboard leaks → `FLAG_SECURE`, snapshot blanking, secure entry |
+| [`overlay-tapjacking/`](overlay-tapjacking/) | [Overlay-Tapjacking-and-Accessibility-Abuse.md](../Overlay-Tapjacking-and-Accessibility-Abuse.md) | Obscured tap + a11y automation approve an action → obscured-touch filtering + hardware-bound confirm |
 
 > The `pinning-bypass`, `platform-ipc`, `auth-biometrics` and `reversing-binary-protections` labs are
 > **offline pure-Python stand-ins** (deterministic evaluators/simulators, no device/emulator/deps) that
