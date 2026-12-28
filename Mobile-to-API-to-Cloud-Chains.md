@@ -235,6 +235,8 @@ Your own apps/accounts/cloud; two own accounts for cross-user proof; stop at dem
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> ▶ **Runnable offline lab (pure-Python stand-in, no device/deps):** **[`labs/mobile-api-cloud-chains/`](labs/mobile-api-cloud-chains/)** — pinning-strip + BOLA + an unscoped cloud token chain from the phone to another user's cloud data → break it server-side (object-level authz + scoped tokens). Dummy `CANARY-7F3A`, non-weaponized.
+
 > **Two accounts you own.** The device is hop 1; the finding lives in the API. Prove cross-user access with your own second account — never real users' data.
 
 **❌ Vulnerable (backend the app drives)** — object returned by ID with no ownership check (BOLA):

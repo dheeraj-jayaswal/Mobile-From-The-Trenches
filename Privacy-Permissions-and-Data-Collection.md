@@ -255,6 +255,8 @@ Your own apps/test devices; fresh test profiles + canary data; never capture rea
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> ▶ **Runnable offline lab (pure-Python stand-in, no device/deps):** **[`labs/privacy-permissions/`](labs/privacy-permissions/)** — over-requested permissions + PII to undisclosed third parties before consent → minimize + consent-gate. Dummy `CANARY-7F3A`, non-weaponized.
+
 > **Your own app + test profile.** The strong finding is the *captured request* — observed behaviour, not inference.
 
 **❌ Vulnerable (Android)** — over-permissioning + silent third-party egress:
