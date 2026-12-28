@@ -24,8 +24,17 @@ your own lab + the remediation. There are no working exploits against third-part
 | Lab | Page it backs | What you'll do |
 |---|---|---|
 | [`insecure-storage/`](insecure-storage/) | [Insecure-Data-Storage.md](../Insecure-Data-Storage.md) | Store a token in cleartext, recover it from the sandbox, then fix with Keystore/Keychain |
+| [`pinning-bypass/`](pinning-bypass/) | [Insecure-Communication-and-Pinning-Bypass.md](../Insecure-Communication-and-Pinning-Bypass.md) | Trust-all client leaks a token to a MITM proxy → CA-validate + SPKI pin |
+| [`platform-ipc/`](platform-ipc/) | [Platform-Interaction-and-IPC.md](../Platform-Interaction-and-IPC.md) | Exported component coerced into a sandbox read → un-export + resource allow-list |
+| [`auth-biometrics/`](auth-biometrics/) | [Authentication-Authorization-and-Biometrics.md](../Authentication-Authorization-and-Biometrics.md) | Decisional biometric gate forced open → bind the secret to a biometric-released key |
+| [`reversing-binary-protections/`](reversing-binary-protections/) | [Reverse-Engineering-and-Binary-Protections.md](../Reverse-Engineering-and-Binary-Protections.md) | Recover a client-side signing key from the decompiled app → server-side minting |
 
-*(More labs land as the hands-on rollout continues — one flagship lab per attack surface.)*
+*(More labs land as the hands-on rollout continues — one lab per attack surface.)*
+
+> The `pinning-bypass`, `platform-ipc`, `auth-biometrics` and `reversing-binary-protections` labs are
+> **offline pure-Python stand-ins** (deterministic evaluators/simulators, no device/emulator/deps) that
+> model the vuln→fix mechanic so the theory runs anywhere; each README also gives the real on-device
+> proof steps (`adb`, Burp/mitmproxy, Frida, `apktool`/`jadx`).
 
 ## Conventions
 

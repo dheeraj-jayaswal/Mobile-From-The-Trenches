@@ -247,6 +247,8 @@ Your own apps/test devices; benign, local tampering only; never distribute a mod
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> ▶ **Runnable offline lab (pure-Python stand-in, no device/deps):** **[`labs/reversing-binary-protections/`](labs/reversing-binary-protections/)** — a client-side signing key is recovered from the decompiled app → server-side minting. Dummy `CANARY-7F3A`, non-weaponized.
+
 > **Your own app.** Decompile a build you made and recover what shouldn't be in it. Score the *consequence*, not the act of reversing.
 
 **❌ Vulnerable (Android)** — a backend key baked into the app:

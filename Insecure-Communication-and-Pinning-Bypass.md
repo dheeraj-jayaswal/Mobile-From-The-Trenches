@@ -241,6 +241,8 @@ Your own test devices/apps; never intercept real users' traffic.
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> ▶ **Runnable offline lab (pure-Python stand-in, no device/deps):** **[`labs/pinning-bypass/`](labs/pinning-bypass/)** — trust-all client leaks a session token to a MITM proxy → CA-validate + SPKI pin. Dummy `CANARY-7F3A`, non-weaponized.
+
 > **Your own throwaway app + test device only.** Two things to feel here: a transport flaw (trust-all), and the routine tester step of bypassing pinning to see the API.
 
 **❌ Vulnerable (Android)** — a trust-all `TrustManager` disabling validation (classic "make it work" bug):
