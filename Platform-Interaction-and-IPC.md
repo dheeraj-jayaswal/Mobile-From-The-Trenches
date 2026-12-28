@@ -263,6 +263,8 @@ Your own apps/test devices; benign canaries; your own proof app — don't invoke
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> ▶ **Runnable offline lab (pure-Python stand-in, no device/deps):** **[`labs/platform-ipc/`](labs/platform-ipc/)** — an exported component is coerced into a sandbox read → un-export + resource allow-list. Dummy `CANARY-7F3A`, non-weaponized.
+
 > **Your own throwaway app + test device only.** Drive an exported component from `adb`, no attacker app needed.
 
 **❌ Vulnerable (Android)** — an exported activity that loads a caller-supplied URL into a WebView:

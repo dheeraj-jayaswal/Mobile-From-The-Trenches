@@ -244,6 +244,8 @@ Your own test accounts/devices/apps; never touch another user's data; root/jailb
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> ▶ **Runnable offline lab (pure-Python stand-in, no device/deps):** **[`labs/auth-biometrics/`](labs/auth-biometrics/)** — a decisional biometric gate is forced open → bind the secret to a biometric-released key. Dummy `CANARY-7F3A`, non-weaponized.
+
 > **Your own app + test device.** The whole finding is *decisional vs cryptographically-bound* biometrics.
 
 **❌ Vulnerable (Android)** — the app proceeds on a biometric *success boolean*:
