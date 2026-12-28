@@ -46,6 +46,11 @@ gives the real on-device proof steps (`adb`, Burp/mitmproxy, Frida, `apktool`/`j
 | [`deep-link-hijacking/`](deep-link-hijacking/) | [Deep-Links-and-URL-Scheme-Hijacking.md](../Deep-Links-and-URL-Scheme-Hijacking.md) | Unverified scheme steals an OAuth code + `url=` → WebView redirect → verified App/Universal Links + allow-list |
 | [`ui-data-leakage/`](ui-data-leakage/) | [UI-and-Local-Data-Leakage.md](../UI-and-Local-Data-Leakage.md) | Clipboard/snapshot/screenshot/keyboard leaks → `FLAG_SECURE`, snapshot blanking, secure entry |
 | [`overlay-tapjacking/`](overlay-tapjacking/) | [Overlay-Tapjacking-and-Accessibility-Abuse.md](../Overlay-Tapjacking-and-Accessibility-Abuse.md) | Obscured tap + a11y automation approve an action → obscured-touch filtering + hardware-bound confirm |
+| [`backup-cloud-sync/`](backup-cloud-sync/) | [Backup-and-Cloud-Sync-Exposure.md](../Backup-and-Cloud-Sync-Exposure.md) | Secret swept out of the sandbox by backup → `allowBackup=false`/excludes + `...ThisDeviceOnly` |
+| [`push-fcm-abuse/`](push-fcm-abuse/) | [Push-Notifications-and-FCM-APNs-Abuse.md](../Push-Notifications-and-FCM-APNs-Abuse.md) | Lock-screen secret + payload-driven action + token/key leak → minimal payload + server authz |
+| [`repackaging-resilience/`](repackaging-resilience/) | [Repackaging-Anti-Tamper-and-Resilience.md](../Repackaging-Anti-Tamper-and-Resilience.md) | Re-signed clone + hooked integrity runs protected path → server-verified attestation (defense-in-depth) |
+
+**✅ All 6 Beyond-the-Core depth topics have pages + labs (17/17 pages, 17 labs total).**
 
 > The `pinning-bypass`, `platform-ipc`, `auth-biometrics` and `reversing-binary-protections` labs are
 > **offline pure-Python stand-ins** (deterministic evaluators/simulators, no device/emulator/deps) that
