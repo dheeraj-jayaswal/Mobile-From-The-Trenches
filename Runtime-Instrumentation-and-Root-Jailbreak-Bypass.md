@@ -256,6 +256,8 @@ Your own apps/test devices; root/jailbreak test devices only; test accounts/cana
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> ▶ **Runnable offline lab (pure-Python stand-in, no device/deps):** **[`labs/root-jailbreak-bypass/`](labs/root-jailbreak-bypass/)** — a client-only root/jailbreak check is hooked open → move the decision to server-verified attestation. Dummy `CANARY-7F3A`, non-weaponized.
+
 > **Your own app + rooted/jailbroken test device.** Bypassing detection is a *prerequisite skill*; the finding is what it was guarding.
 
 **❌ Vulnerable (Android)** — a decisional root check that gates a sensitive flow:

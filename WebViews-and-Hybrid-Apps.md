@@ -260,6 +260,8 @@ Your own apps/test devices; benign canaries; your own controlled pages — don't
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> ▶ **Runnable offline lab (pure-Python stand-in, no device/deps):** **[`labs/webviews-hybrid/`](labs/webviews-hybrid/)** — a JS bridge + no URL allow-list lets an attacker page read the sandbox → drop the file bridge + first-party allow-list. Dummy `CANARY-7F3A`, non-weaponized.
+
 > **Your own app + controlled test page.** Show web content driving a native bridge — the web↔native pivot.
 
 **❌ Vulnerable (Android)** — a JS bridge exposing a native file read, in a WebView that loads untrusted content:

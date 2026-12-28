@@ -251,6 +251,8 @@ Your own apps/test devices; canaries not real data; decrypt only what you plante
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> ▶ **Runnable offline lab (pure-Python stand-in, no device/deps):** **[`labs/crypto-misuse/`](labs/crypto-misuse/)** — hardcoded key + ECB pattern leakage → hardware-bound key + random-nonce authenticated encryption. Dummy `CANARY-7F3A`, non-weaponized.
+
 > **Your own app.** The crux is *key provenance + mode*, not the algorithm name. Prove it by decrypting a canary.
 
 **❌ Vulnerable (Android)** — AES-ECB with a hardcoded key (so the "encryption" is reversible obfuscation):
