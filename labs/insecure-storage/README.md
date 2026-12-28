@@ -16,6 +16,12 @@ and confirm it's no longer readable at rest.
 | `SecureStorage.kt` | ✅ Android — key in Android Keystore, ciphertext only at rest |
 | `VulnerableStorage.swift` | ❌ iOS — writes the token to `NSUserDefaults` (plist) in cleartext |
 | `SecureStorage.swift` | ✅ iOS — Keychain item with a strict accessibility class |
+| `vulnerable_storage.py` | ❌ offline Python stand-in — cleartext at-rest write, read back at rest |
+| `fixed_storage.py` | ✅ offline Python stand-in — hardware-bound key, only ciphertext at rest |
+
+> The two `*_storage.py` files are an **offline stand-in** (pure Python 3 stdlib) so this flagship lab
+> also runs in `labs/run_all.sh` / CI alongside the real Kotlin/Swift samples above. Run the native
+> samples on a device/emulator for the real at-rest proof (`adb run-as` / Keychain inspection below).
 
 ---
 
