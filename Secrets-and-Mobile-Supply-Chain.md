@@ -252,6 +252,8 @@ Your own apps/test devices; revocable test keys; benign read-only validation; ne
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> ▶ **Runnable offline lab (pure-Python stand-in, no device/deps):** **[`labs/secrets-supply-chain/`](labs/secrets-supply-chain/)** — a hardcoded cloud key + a flagged SDK → runtime token broker + patched, SBOM-tracked deps. Dummy `CANARY-7F3A`, non-weaponized.
+
 > **Your own app + revocable test key.** Prove a key by a *benign read-only* identity call — never a destructive/billable one.
 
 **❌ Vulnerable** — a cloud key shipped in the app + an outdated dependency:

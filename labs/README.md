@@ -28,6 +28,10 @@ your own lab + the remediation. There are no working exploits against third-part
 | [`platform-ipc/`](platform-ipc/) | [Platform-Interaction-and-IPC.md](../Platform-Interaction-and-IPC.md) | Exported component coerced into a sandbox read → un-export + resource allow-list |
 | [`auth-biometrics/`](auth-biometrics/) | [Authentication-Authorization-and-Biometrics.md](../Authentication-Authorization-and-Biometrics.md) | Decisional biometric gate forced open → bind the secret to a biometric-released key |
 | [`reversing-binary-protections/`](reversing-binary-protections/) | [Reverse-Engineering-and-Binary-Protections.md](../Reverse-Engineering-and-Binary-Protections.md) | Recover a client-side signing key from the decompiled app → server-side minting |
+| [`root-jailbreak-bypass/`](root-jailbreak-bypass/) | [Runtime-Instrumentation-and-Root-Jailbreak-Bypass.md](../Runtime-Instrumentation-and-Root-Jailbreak-Bypass.md) | Hook a client-only root check → move the decision to server-verified attestation |
+| [`crypto-misuse/`](crypto-misuse/) | [Cryptography-Misuse.md](../Cryptography-Misuse.md) | Hardcoded key + ECB pattern leakage → hardware-bound key + random-nonce AEAD |
+| [`webviews-hybrid/`](webviews-hybrid/) | [WebViews-and-Hybrid-Apps.md](../WebViews-and-Hybrid-Apps.md) | JS bridge + no allow-list reads the sandbox → drop file bridge + first-party allow-list |
+| [`secrets-supply-chain/`](secrets-supply-chain/) | [Secrets-and-Mobile-Supply-Chain.md](../Secrets-and-Mobile-Supply-Chain.md) | Hardcoded cloud key + flagged SDK → runtime token broker + patched, SBOM-tracked deps |
 
 *(More labs land as the hands-on rollout continues — one lab per attack surface.)*
 
